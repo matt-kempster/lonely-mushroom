@@ -1,0 +1,156 @@
+# Every prompt. Each one's SQL runs against sm64.sql's database and must
+# return a `key` column. Every key needs an answer (from `set`, or this
+# prompt's `answers`) and a tier; anything to leave out goes in `hide`.
+# tools/compile fails and lists what's missing otherwise.
+#
+# Tiers, from most to least common: coin, technically, red, blue, star, mushroom.
+# `technically` is for answers that count but are a stretch.
+#
+# The compiler adds a `placed` view: one row per (level, behavior) for every
+# object, macro object, and special object placed in a level script.
+
+- id: goombas
+  question: A level with Goombas
+  set: levels
+  sql: |
+    select distinct level as key from placed
+    where behavior in ('bhvGoomba', 'bhvGoombaTripletSpawner')
+  tiers:
+    coin: [bob, thi]
+    red: [ssl, ttm]
+    blue: [sl, bitdw, bits]
+    star: [rr, bitfs]
+    mushroom: [jrb]
+
+- id: cannons
+  question: A level with a cannon you can get into
+  set: levels
+  sql: |
+    select distinct level as key from placed
+    where behavior in ('bhvCannonClosed', 'bhvCannon')
+  tiers:
+    coin: [bob, wf]
+    red: [jrb, ccm, ssl, sl, wmotr]
+    blue: [thi, ttm, rr]
+    star: [wdw]
+    mushroom: [castle_grounds]
+
+- id: slide-music
+  question: A level where the slide music plays
+  set: levels
+  sql: |
+    select distinct level as key from area
+    where background_music = 'SEQ_LEVEL_SLIDE'
+  tiers:
+    coin: [pss, ccm]
+    technically: [ttm]
+    red: [rr, ttc]
+    blue: [wmotr]
+    star: [totwc]
+    mushroom: [vcutm]
+
+- id: ground-pound
+  question: Something Mario can ground pound out of
+  set: actions
+  sql: |
+    select distinct action_name as key from mario_all_transitions
+    where to_action = 'ACT_GROUND_POUND'
+  tiers:
+    coin: [ACT_JUMP, ACT_DOUBLE_JUMP, ACT_TRIPLE_JUMP]
+    red: [ACT_BACKFLIP, ACT_SIDE_FLIP, ACT_WALL_KICK_AIR, ACT_FREEFALL]
+    blue: [ACT_FLYING, ACT_FLYING_TRIPLE_JUMP, ACT_HOLD_JUMP]
+    star: [ACT_HOLD_FREEFALL, hanging]
+    mushroom: [ACT_SPECIAL_TRIPLE_JUMP]
+
+- id: exclamation-box
+  question: Something that can come out of a ! box
+  sql: |
+    select distinct spawned_behavior as key from behavior_all_spawns
+    where behavior_name = 'bhvExclamationBox' and origin = 'data'
+  answers:
+    bhvWingCap: {name: Wing Cap, aliases: [wing]}
+    bhvMetalCap: {name: Metal Cap, aliases: [metal]}
+    bhvVanishCap: {name: Vanish Cap, aliases: [vanish]}
+    bhvSpawnedStar: {name: Power Star, aliases: [star]}
+    bhv1UpWalking: {name: 1-Up Mushroom, aliases: [1up, 1 up, one up, extra life, mushroom]}
+    bhv1UpRunningAway: {name: A 1-Up that runs away, aliases: [running 1up, runaway 1up, running away 1up, fleeing 1up]}
+    bhvKoopaShell: {name: Koopa Shell, aliases: [shell]}
+    bhvThreeCoinsSpawn: {name: Three coins, aliases: [3 coins]}
+    bhvTenCoinsSpawn: {name: Ten coins, aliases: [10 coins]}
+    bhvSingleCoinGetsSpawned: {name: One coin, aliases: [1 coin, a coin, single coin, coin]}
+  tiers:
+    coin: [bhvWingCap, bhvMetalCap]
+    red: [bhvVanishCap, bhvSpawnedStar, bhv1UpWalking]
+    blue: [bhvKoopaShell, bhvThreeCoinsSpawn, bhvTenCoinsSpawn]
+    star: [bhv1UpRunningAway]
+    mushroom: [bhvSingleCoinGetsSpawned]
+  # The game's table has a one-coin entry, but no placed box uses it.
+
+- id: one-level-enemies
+  question: An enemy found in only one level
+  set: enemies
+  sql: |
+    with enemy(key, behavior) as (values
+      ('chain_chomp', 'bhvChainChomp'), ('king_bobomb', 'bhvKingBobomb'),
+      ('water_bomb', 'bhvWaterBombSpawner'), ('water_bomb', 'bhvWaterBombCannon'),
+      ('king_whomp', 'bhvWhompKingBoss'), ('bullet_bill', 'bhvBulletBill'),
+      ('bullet_bill', 'bhvBulletBillCannon'), ('piranha_plant', 'bhvPiranhaPlant'),
+      ('unagi', 'bhvUnagi'), ('klepto', 'bhvKlepto'), ('pokey', 'bhvPokey'),
+      ('eyerok', 'bhvEyerokBoss'), ('tox_box', 'bhvToxBox'), ('tweester', 'bhvTweester'),
+      ('grindel', 'bhvGrindel'), ('grindel', 'bhvHorizontalGrindel'),
+      ('spindel', 'bhvSpindel'), ('homing_amp', 'bhvHomingAmp'),
+      ('mad_piano', 'bhvMadPiano'), ('big_boo', 'bhvBalconyBigBoo'),
+      ('big_boo', 'bhvGhostHuntBigBoo'), ('bookend', 'bhvFlyingBookend'),
+      ('bookend', 'bhvBookendSpawn'), ('haunted_chair', 'bhvHauntedChair'),
+      ('swoop', 'bhvSwoop'), ('skeeter', 'bhvSkeeter'), ('sushi', 'bhvSushiShark'),
+      ('wiggler', 'bhvWigglerHead'), ('bubba', 'bhvBubba'),
+      ('big_bully', 'bhvBigBully'), ('big_bully', 'bhvBigBullyWithMinions'),
+      ('big_chill_bully', 'bhvBigChillBully'), ('moneybag', 'bhvMoneybagHidden'),
+      ('goomba', 'bhvGoomba'), ('goomba', 'bhvGoombaTripletSpawner'),
+      ('bobomb', 'bhvBobomb'), ('koopa', 'bhvKoopa'),
+      ('boo', 'bhvBoo'), ('boo', 'bhvGhostHuntBoo'), ('boo', 'bhvBooInCastle'),
+      ('boo', 'bhvBooWithCage'), ('boo', 'bhvCourtyardBooTriplet'),
+      ('whomp', 'bhvSmallWhomp'), ('thwomp', 'bhvThwomp'), ('thwomp', 'bhvThwomp2'),
+      ('bully', 'bhvSmallBully'), ('amp', 'bhvCirclingAmp'), ('mr_i', 'bhvMrI'),
+      ('snufit', 'bhvSnufit'), ('scuttlebug', 'bhvScuttlebug'),
+      ('scuttlebug', 'bhvScuttlebugSpawn'), ('heave_ho', 'bhvHeaveHo'),
+      ('chuckya', 'bhvChuckya'), ('monty_mole', 'bhvMontyMole'),
+      ('fly_guy', 'bhvFlyGuy'), ('lakitu', 'bhvEnemyLakitu'),
+      ('spindrift', 'bhvSpindrift'), ('clam', 'bhvClamShell'),
+      ('fire_piranha_plant', 'bhvFirePiranhaPlant'), ('bowser', 'bhvBowser'))
+    select e.key from enemy e join placed p on p.behavior = e.behavior
+    group by e.key having count(distinct p.level) = 1
+  tiers:
+    coin: [chain_chomp, king_bobomb, king_whomp]
+    technically: [homing_amp]
+    red: [mad_piano, wiggler, pokey, unagi, klepto, big_boo, eyerok, bullet_bill]
+    blue: [swoop, grindel, tox_box, tweester, big_bully, big_chill_bully, moneybag, water_bomb, piranha_plant]
+    star: [sushi, bubba, spindel, haunted_chair, bookend]
+    mushroom: [skeeter]
+
+- id: numbered-stars
+  question: A star whose name has a number in it
+  sql: |
+    select course_name || '-' || act as key from star
+    where name glob '*[0-9]*'
+       or ' ' || replace(name, '-', ' ') || ' ' glob '* ONE *'
+       or ' ' || name || ' ' glob '* TWO *' or ' ' || name || ' ' glob '* THREE *'
+       or ' ' || name || ' ' glob '* FOUR *' or ' ' || name || ' ' glob '* FIVE *'
+       or ' ' || name || ' ' glob '* SIX *' or ' ' || name || ' ' glob '* SEVEN *'
+       or ' ' || name || ' ' glob '* EIGHT *' or ' ' || name || ' ' glob '* NINE *'
+       or ' ' || name || ' ' glob '* TEN *' or ' ' || name || ' ' glob '* HUNDRED *'
+  answers:
+    COURSE_BOB-4: {name: Find the 8 Red Coins, aliases: [find the eight red coins]}
+    COURSE_BBH-4: {name: Seek the 8 Red Coins, aliases: [seek the eight red coins]}
+    COURSE_CCM-4: {name: Frosty Slide for 8 Red Coins, aliases: [frosty slide]}
+    COURSE_HMC-2: {name: Elevate for 8 Red Coins, aliases: [elevate]}
+    COURSE_SSL-5: {name: Free Flying for 8 Red Coins, aliases: [free flying]}
+    COURSE_LLL-3: {name: 8-Coin Puzzle with 15 Pieces, aliases: [8 coin puzzle, coin puzzle, puzzle]}
+    COURSE_THI-4: {name: Five Itty Bitty Secrets, aliases: [5 itty bitty secrets, itty bitty secrets]}
+    COURSE_SSL-4: {name: Stand Tall on the Four Pillars, aliases: [stand tall on the 4 pillars, four pillars]}
+  tiers:
+    coin: [COURSE_BOB-4]
+    red: [COURSE_BBH-4, COURSE_CCM-4]
+    blue: [COURSE_HMC-2, COURSE_SSL-5]
+    star: [COURSE_LLL-3, COURSE_THI-4]
+    mushroom: [COURSE_SSL-4]

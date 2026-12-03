@@ -1,0 +1,70 @@
+# Every piece of text on the page except the prompts' questions and answer
+# names. The page has no other text: tools/lint-prose fails if index.html
+# contains any, and flags common AI-writing tells in this file.
+#
+# {braces} are filled in by the game. Keep them when you edit.
+
+title: Lonely Mushroom
+tagline: Name the answer nobody else thinks of.
+
+ai:
+  badge: Made with AI
+  heading: Made with AI
+  body:
+    - Claude, an AI model from Anthropic, wrote this game's code and pulled the answers out of the SM64 decompilation.
+    - It also drafted this page's text and guessed how rare each answer is. Nobody has checked those guesses yet.
+  close: Close
+
+how:
+  heading: How to play
+  steps:
+    - Each dive has seven prompts, and you get {seconds} seconds for each.
+    - Give one answer per prompt. If it isn't on the list, try another.
+    - Rarer answers score more.
+  tiers_caption: Points by rarity
+
+tiers:
+  coin: Yellow coin
+  technically: Technically
+  red: Red coin
+  blue: Blue coin
+  star: Star
+  mushroom: Lonely Mushroom
+  none: No answer
+
+start:
+  dives_heading: Dives
+  dive: Dive {n}
+  best: Best {score}
+  unplayed: Not played
+  no_timer: Turn off the timer
+
+play:
+  progress: "{n} of {total}"
+  seconds: "{seconds}s"
+  no_timer: No timer
+  input_label: Your answer
+  submit: Answer
+  give_up: Skip
+  not_found: "{guess} isn't on the list."
+  ambiguous: "{guess} could mean more than one answer."
+  time_up: Time's up.
+  you_said: "{answer}: {tier}, {points} points."
+  all_answers: Every answer
+  next: Next prompt
+  finish: See results
+
+results:
+  heading: Dive {n} results
+  score: "{score} points"
+  copy: Copy results
+  copied: Copied.
+  copy_failed: Couldn't copy. Select the text above instead.
+  back: Back to dives
+
+share: "Lonely Mushroom, dive {n}: {score} points"
+
+footer:
+  source: The answers come from the SM64 decompilation through {link}.
+  source_link: sm64.sql
+  nintendo: Not affiliated with Nintendo.

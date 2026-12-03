@@ -1,0 +1,2 @@
+# Each dive is seven prompt ids from prompts.yaml, played in order.
+- prompts: [goombas, cannons, slide-music, ground-pound, exclamation-box, one-level-enemies, numbered-stars]

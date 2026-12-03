@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Rebuild web/data.json, lint the prose and run the tests.
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+[[ -f .cache/sm64.db ]] || tools/build-db
+tools/compile
+tools/lint-prose
+node --test tests/*.test.mjs 2>&1 | grep -E '^# (pass|fail)'
+node --test tests/*.test.mjs >/dev/null

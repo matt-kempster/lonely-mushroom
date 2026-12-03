@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Turn prompts.yaml, sets.yaml, dives.yaml and prose.yaml into web/data.json.
+
+Runs each prompt's SQL against the sm64.sql database, then checks that every
+answer the SQL returns has a name and a tier and that nothing listed is stale.
+"""
+
+import argparse
+import json
+import re
+import sqlite3
+import sys
+import unicodedata
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+SECONDS = 25
+PROMPTS_PER_DIVE = 7
+# Rarest last. Points follow the scale Krillion uses.
+TIERS = [
+    ("coin", 10),
+    ("technically", 15),
+    ("red", 30),
+    ("blue", 60),
+    ("star", 85),
+    ("mushroom", 100),
+]
+TIER_IDS = [t for t, _ in TIERS]
+
+PLACED_VIEW = """
+create temp view placed as
+  select level, behavior from object
+  union select m.level, p.behavior from macro_object m
+    join macro_preset p using (macro_name)
+  union select s.level, sp.behavior from special_object s
+    join special_preset sp using (preset_name)
+"""
+
+
+def normalize(text):
+    """Keep in step with normalize() in web/match.js."""
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    text = text.replace("&", " and ").replace("'", "").replace("\u2019", "")
+    text = re.sub(r"[^a-z0-9]+", " ", text).strip()
+    return re.sub(r"^the ", "", text)
+
+
+def load(name):
+    with open(ROOT / name, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def compile_prompt(db, prompt, sets, errors):
+    pid = prompt["id"]
+    where = f"{pid}:"
+    try:
+        keys = [row[0] for row in db.execute(prompt["sql"])]
+    except sqlite3.Error as e:
+        errors.append(f"{where} SQL failed: {e}")
+        return None
+    if len(set(keys)) != len(keys):
+        errors.append(f"{where} SQL returned duplicate keys; use select distinct")
+    keys = set(keys)
+
+    if "set" in prompt:
+        catalog = sets[prompt["set"]]
+    else:
+        catalog = prompt.get("answers", {})
+
+    # Map each SQL key to the answer that covers it.
+    covering = {}
+    for aid, entry in catalog.items():
+        for key in entry.get("keys", [aid]):
+            covering[key] = aid
+    hidden = set(prompt.get("hide", []))
+
+    tier_of = {}
+    for tier, aids in (prompt.get("tiers") or {}).items():
+        if tier not in TIER_IDS:
+            errors.append(f"{where} unknown tier {tier!r}")
+            continue
+        for aid in aids:
+            if aid in tier_of:
+                errors.append(f"{where} {aid} is in two tiers")
+            tier_of[aid] = tier
+
+    answer_ids = []
+    for key in sorted(keys - hidden):
+        aid = covering.get(key)
+        if aid is None:
+            errors.append(f"{where} SQL returned {key}, which has no name; add it or hide it")
+        elif aid not in answer_ids:
+            answer_ids.append(aid)
+
+    for aid in tier_of:
+        entry_keys = catalog.get(aid, {}).get("keys", [aid])
+        if aid not in catalog:
+            errors.append(f"{where} tier lists {aid}, which has no name")
+        elif not keys.intersection(entry_keys):
+            errors.append(f"{where} tier lists {aid}, but the SQL no longer returns it")
+    for key in hidden - keys:
+        errors.append(f"{where} hides {key}, but the SQL no longer returns it")
+    for aid in answer_ids:
+        if aid not in tier_of:
+            errors.append(f"{where} {aid} ({catalog[aid]['name']}) has no tier")
+    if not prompt.get("question"):
+        errors.append(f"{where} missing question")
+
+    answers = []
+    seen = {}
+    for aid in answer_ids:
+        entry = catalog[aid]
+        forms = [entry["name"], *entry.get("aliases", [])]
+        for form in forms:
+            n = normalize(form)
+            if seen.get(n, aid) != aid:
+                errors.append(f"{where} {form!r} matches both {seen[n]} and {aid}")
+            seen[n] = aid
+        answers.append(
+            {
+                "name": entry["name"],
+                "aliases": entry.get("aliases", []),
+                "tier": tier_of.get(aid),
+            }
+        )
+    rank = {t: i for i, t in enumerate(TIER_IDS)}
+    answers.sort(key=lambda a: (rank.get(a["tier"], 99), a["name"].lower()))
+    return {"question": prompt["question"], "answers": answers}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db", default=ROOT / ".cache" / "sm64.db", type=Path)
+    parser.add_argument("--out", default=ROOT / "web" / "data.json", type=Path)
+    args = parser.parse_args()
+
+    if not args.db.is_file():
+        sys.exit(f"{args.db} is missing; run tools/build-db first")
+    db = sqlite3.connect(f"file:{args.db}?mode=ro", uri=True)
+    db.execute(PLACED_VIEW)
+
+    prompts = load("prompts.yaml")
+    sets = load("sets.yaml")
+    dives = load("dives.yaml")
+    prose = load("prose.yaml")
+
+    errors = []
+    by_id = {}
+    for prompt in prompts:
+        if prompt["id"] in by_id:
+            errors.append(f"duplicate prompt id {prompt['id']}")
+        compiled = compile_prompt(db, prompt, sets, errors)
+        if compiled:
+            by_id[prompt["id"]] = compiled
+
+    for n, dive in enumerate(dives, 1):
+        if len(dive["prompts"]) != PROMPTS_PER_DIVE:
+            errors.append(f"dive {n} has {len(dive['prompts'])} prompts, not {PROMPTS_PER_DIVE}")
+        for pid in dive["prompts"]:
+            if pid not in by_id:
+                errors.append(f"dive {n} uses unknown prompt {pid}")
+
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        sys.exit(f"{len(errors)} problem(s); web/data.json not written")
+
+    data = {
+        "seconds": SECONDS,
+        "tiers": [{"id": t, "points": p} for t, p in TIERS],
+        "dives": [{"prompts": d["prompts"]} for d in dives],
+        "prompts": by_id,
+        "prose": prose,
+    }
+    args.out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    total = sum(len(p["answers"]) for p in by_id.values())
+    print(f"Wrote {args.out.relative_to(ROOT)}: {len(dives)} dive(s), {len(by_id)} prompts, {total} answers")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  This file holds structure only. All text comes from prose.yaml (through
+  data.json) via the data-prose attributes; tools/lint-prose checks that no
+  text is written here.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title></title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+
+<body>
+  <header class="masthead">
+    <div class="masthead-text">
+      <h1 data-prose="title"></h1>
+      <p class="tagline" data-prose="tagline"></p>
+    </div>
+    <button type="button" class="ai-badge" data-open-ai data-prose="ai.badge"></button>
+  </header>
+
+  <main>
+    <section id="start" class="screen" hidden>
+      <section class="ai-box" aria-labelledby="ai-heading">
+        <h2 id="ai-heading" data-prose="ai.heading"></h2>
+        <div data-prose-paragraphs="ai.body"></div>
+      </section>
+
+      <section aria-labelledby="how-heading">
+        <h2 id="how-heading" data-prose="how.heading"></h2>
+        <ol class="steps" data-prose-list="how.steps"></ol>
+        <table class="tier-table">
+          <caption class="visually-hidden" data-prose="how.tiers_caption"></caption>
+          <tbody id="tier-rows"></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="dives-heading">
+        <h2 id="dives-heading" data-prose="start.dives_heading"></h2>
+        <ul class="dives" id="dive-list"></ul>
+        <label class="toggle">
+          <input type="checkbox" id="no-timer">
+          <span data-prose="start.no_timer"></span>
+        </label>
+      </section>
+    </section>
+
+    <section id="play" class="screen" hidden>
+      <h2 id="question" class="question" tabindex="-1"></h2>
+      <div class="status">
+        <span id="progress"></span>
+        <span id="clock" class="clock"></span>
+      </div>
+      <div class="timer-track" aria-hidden="true">
+        <div class="timer-fill" id="timer-fill"></div>
+      </div>
+
+      <form id="guess-form" class="guess" autocomplete="off">
+        <label for="guess" data-prose="play.input_label"></label>
+        <div class="guess-row">
+          <input id="guess" name="guess" type="text" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <button type="submit" data-prose="play.submit"></button>
+          <button type="button" class="secondary" id="skip" data-prose="play.give_up"></button>
+        </div>
+      </form>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+      <section id="reveal" class="reveal" hidden aria-labelledby="reveal-heading">
+        <p id="verdict" class="verdict"></p>
+        <h3 id="reveal-heading" data-prose="play.all_answers"></h3>
+        <ul class="answers" id="answer-list"></ul>
+        <button type="button" id="next"></button>
+      </section>
+    </section>
+
+    <section id="results" class="screen" hidden>
+      <h2 id="results-heading" tabindex="-1"></h2>
+      <p id="results-score" class="score"></p>
+      <ol id="breakdown" class="breakdown"></ol>
+      <pre id="share" class="share"></pre>
+      <div class="actions">
+        <button type="button" id="copy" data-prose="results.copy"></button>
+        <button type="button" class="secondary" id="back" data-prose="results.back"></button>
+      </div>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- The one piece of text that can't come from data.json, since it shows when that fails to load. -->
+    <p id="load-error" class="feedback" role="alert" data-fallback hidden>The game's data didn't load. Try reloading the page.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p id="source"></p>
+    <p data-prose="footer.nintendo"></p>
+  </footer>
+
+  <dialog id="ai-dialog" aria-labelledby="ai-dialog-heading">
+    <h2 id="ai-dialog-heading" data-prose="ai.heading"></h2>
+    <div data-prose-paragraphs="ai.body"></div>
+    <form method="dialog">
+      <button data-prose="ai.close"></button>
+    </form>
+  </dialog>
+</body>
+
+</html>

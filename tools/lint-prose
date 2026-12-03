@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Check the page's prose.
+
+  tools/lint-prose          flag AI-writing tells in prose.yaml; fail if
+                            index.html has text that isn't in prose.yaml
+  tools/lint-prose --list   print every string, one per line, for review
+  --questions               include the prompts' questions too
+
+Errors are things the page should never ship with. Warnings are judgment
+calls: read the line and decide.
+"""
+
+import argparse
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Characters and phrases common in AI-written text. Sources: Wikipedia's
+# "Signs of AI writing", tropes.fyi, and the eyebrow-text critiques collected
+# for this repo's README.
+ERROR_PATTERNS = [
+    (r"[\u2014\u2013]", "em or en dash; use a comma, colon, period or parentheses"),
+    (r"[\u2190-\u21ff\u27f5-\u27ff]", "arrow character"),
+    (r"\u2026", "ellipsis character"),
+    (r"!", "exclamation mark"),
+    (r"\b(delve|tapestry|testament|realm|embark|journey|seamless(ly)?|"
+     r"elevate[sd]?|unlock|unleash|harness|empower|leverage|robust|crucial|"
+     r"vibrant|meticulous(ly)?|nestled|boasts?|showcase|effortless(ly)?|"
+     r"supercharge|game[- ]changer|ever[- ]evolving|landscape|navigate|"
+     r"dive (deep|into)|deep dive|level up)\b", "stock AI word"),
+    (r"\b(it'?s worth noting|let'?s dive in|here'?s the thing|the best part|"
+     r"look no further|buckle up|say goodbye|whether you'?re|in the world of|"
+     r"at its core|when it comes to|in today'?s)\b", "stock AI phrase"),
+    (r"\b(not just|isn'?t just|not only|more than just)\b", "'not just X' construction"),
+]
+WARN_PATTERNS = [
+    (r"\b(simply|just|really|truly|actually|ultimate|perfect)\b", "filler or hype word"),
+    (r"\?$", "rhetorical question"),
+    (r"\b\w+, \w+,? and \w+\b", "list of three; check it isn't padding"),
+    (r"\b[A-Z]{2,}(\s+[A-Z]{2,})+\b", "all-caps label (eyebrow text?)"),
+    (r":\s*$", "ends in a colon"),
+]
+# Eyebrow text: small tracked-out uppercase labels above headings.
+CSS_PATTERNS = [
+    (r"text-transform:\s*uppercase", "uppercase text-transform (eyebrow styling)"),
+    (r"letter-spacing:\s*0?\.[0-9]+(em|rem)", "letter-spacing on text (eyebrow styling)"),
+    (r"font-variant:\s*small-caps", "small caps (eyebrow styling)"),
+]
+
+
+def flatten(node, prefix=""):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from flatten(v, f"{prefix}.{k}" if prefix else k)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from flatten(v, f"{prefix}[{i}]")
+    else:
+        yield prefix, str(node)
+
+
+class TextFinder(HTMLParser):
+    """Collect text in index.html, which should have none outside data-fallback."""
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.stray = []
+        self.fallback = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.stack.append((tag, "data-fallback" in dict(attrs)))
+
+    def handle_endtag(self, tag):
+        while self.stack:
+            if self.stack.pop()[0] == tag:
+                break
+
+    def handle_data(self, data):
+        text = " ".join(data.split())
+        if not text or any(t in ("script", "style") for t, _ in self.stack):
+            return
+        line = self.getpos()[0]
+        if any(f for _, f in self.stack):
+            self.fallback.append((f"index.html:{line}", text))
+        else:
+            self.stray.append((f"index.html:{line}", text))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--list", action="store_true", help="print every string and exit")
+    parser.add_argument("--questions", action="store_true", help="include prompt questions")
+    args = parser.parse_args()
+
+    prose = yaml.safe_load((ROOT / "prose.yaml").read_text(encoding="utf-8"))
+    strings = list(flatten(prose))
+
+    finder = TextFinder()
+    finder.feed((ROOT / "web" / "index.html").read_text(encoding="utf-8"))
+    strings += finder.fallback
+
+    if args.questions:
+        for p in yaml.safe_load((ROOT / "prompts.yaml").read_text(encoding="utf-8")):
+            strings.append((f"prompts.{p['id']}", p["question"]))
+
+    if args.list:
+        width = max(len(k) for k, _ in strings)
+        for key, text in strings:
+            print(f"{key:<{width}}  {text}")
+        return
+
+    errors = []
+    warnings = []
+    for where, text in finder.stray:
+        errors.append(f"{where}: text belongs in prose.yaml: {text!r}")
+    for key, text in strings:
+        for pattern, why in ERROR_PATTERNS:
+            if re.search(pattern, text, re.IGNORECASE):
+                errors.append(f"{key}: {why}: {text!r}")
+        for pattern, why in WARN_PATTERNS:
+            flags = 0 if "A-Z" in pattern else re.IGNORECASE
+            if re.search(pattern, text, flags):
+                warnings.append(f"{key}: {why}: {text!r}")
+    css = (ROOT / "web" / "style.css").read_text(encoding="utf-8")
+    for pattern, why in CSS_PATTERNS:
+        for m in re.finditer(pattern, css):
+            errors.append(f"style.css:{css.count(chr(10), 0, m.start()) + 1}: {why}")
+
+    for w in warnings:
+        print(f"warning: {w}")
+    for e in errors:
+        print(f"error: {e}", file=sys.stderr)
+    print(f"{len(strings)} strings, {len(errors)} error(s), {len(warnings)} warning(s)")
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()

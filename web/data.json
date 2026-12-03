@@ -1,0 +1,812 @@
+{
+ "seconds": 25,
+ "tiers": [
+  {
+   "id": "coin",
+   "points": 10
+  },
+  {
+   "id": "technically",
+   "points": 15
+  },
+  {
+   "id": "red",
+   "points": 30
+  },
+  {
+   "id": "blue",
+   "points": 60
+  },
+  {
+   "id": "star",
+   "points": 85
+  },
+  {
+   "id": "mushroom",
+   "points": 100
+  }
+ ],
+ "dives": [
+  {
+   "prompts": [
+    "goombas",
+    "cannons",
+    "slide-music",
+    "ground-pound",
+    "exclamation-box",
+    "one-level-enemies",
+    "numbered-stars"
+   ]
+  }
+ ],
+ "prompts": {
+  "goombas": {
+   "question": "A level with Goombas",
+   "answers": [
+    {
+     "name": "Bob-omb Battlefield",
+     "aliases": [
+      "bob",
+      "bobomb battlefield",
+      "bob omb battlefield"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Tiny-Huge Island",
+     "aliases": [
+      "thi",
+      "tiny huge island"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Shifting Sand Land",
+     "aliases": [
+      "ssl"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Tall, Tall Mountain",
+     "aliases": [
+      "ttm",
+      "tall tall mountain"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Bowser in the Dark World",
+     "aliases": [
+      "bitdw",
+      "bowser 1 course",
+      "dark world"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Bowser in the Sky",
+     "aliases": [
+      "bits",
+      "bowser 3 course"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Snowman's Land",
+     "aliases": [
+      "sl",
+      "snowmans land"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Bowser in the Fire Sea",
+     "aliases": [
+      "bitfs",
+      "bowser 2 course",
+      "fire sea"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Rainbow Ride",
+     "aliases": [
+      "rr"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Jolly Roger Bay",
+     "aliases": [
+      "jrb"
+     ],
+     "tier": "mushroom"
+    }
+   ]
+  },
+  "cannons": {
+   "question": "A level with a cannon you can get into",
+   "answers": [
+    {
+     "name": "Bob-omb Battlefield",
+     "aliases": [
+      "bob",
+      "bobomb battlefield",
+      "bob omb battlefield"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Whomp's Fortress",
+     "aliases": [
+      "wf",
+      "whomps fortress"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Cool, Cool Mountain",
+     "aliases": [
+      "ccm",
+      "cool cool mountain"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Jolly Roger Bay",
+     "aliases": [
+      "jrb"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Shifting Sand Land",
+     "aliases": [
+      "ssl"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Snowman's Land",
+     "aliases": [
+      "sl",
+      "snowmans land"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Wing Mario Over the Rainbow",
+     "aliases": [
+      "wmotr",
+      "over the rainbow"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Rainbow Ride",
+     "aliases": [
+      "rr"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Tall, Tall Mountain",
+     "aliases": [
+      "ttm",
+      "tall tall mountain"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Tiny-Huge Island",
+     "aliases": [
+      "thi",
+      "tiny huge island"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Wet-Dry World",
+     "aliases": [
+      "wdw",
+      "wet dry world"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Castle Grounds",
+     "aliases": [
+      "castle grounds",
+      "outside the castle",
+      "outside"
+     ],
+     "tier": "mushroom"
+    }
+   ]
+  },
+  "slide-music": {
+   "question": "A level where the slide music plays",
+   "answers": [
+    {
+     "name": "Cool, Cool Mountain",
+     "aliases": [
+      "ccm",
+      "cool cool mountain"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "The Princess's Secret Slide",
+     "aliases": [
+      "pss",
+      "princess secret slide",
+      "princesss secret slide",
+      "peachs slide",
+      "secret slide"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Tall, Tall Mountain",
+     "aliases": [
+      "ttm",
+      "tall tall mountain"
+     ],
+     "tier": "technically"
+    },
+    {
+     "name": "Rainbow Ride",
+     "aliases": [
+      "rr"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Tick Tock Clock",
+     "aliases": [
+      "ttc"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Wing Mario Over the Rainbow",
+     "aliases": [
+      "wmotr",
+      "over the rainbow"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Tower of the Wing Cap",
+     "aliases": [
+      "totwc",
+      "wing cap tower",
+      "wing cap stage"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Vanish Cap Under the Moat",
+     "aliases": [
+      "vcutm",
+      "vanish cap stage"
+     ],
+     "tier": "mushroom"
+    }
+   ]
+  },
+  "ground-pound": {
+   "question": "Something Mario can ground pound out of",
+   "answers": [
+    {
+     "name": "Double jump",
+     "aliases": [],
+     "tier": "coin"
+    },
+    {
+     "name": "Jump",
+     "aliases": [
+      "single jump"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Triple jump",
+     "aliases": [],
+     "tier": "coin"
+    },
+    {
+     "name": "Backflip",
+     "aliases": [
+      "back flip"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Falling",
+     "aliases": [
+      "freefall",
+      "free fall"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Side flip",
+     "aliases": [
+      "sideflip"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Wall kick",
+     "aliases": [
+      "wallkick",
+      "wall jump"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Flying",
+     "aliases": [
+      "wing cap flying",
+      "fly"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Jumping while holding something",
+     "aliases": [
+      "hold jump",
+      "holding jump",
+      "jumping with an object"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Wing Cap triple jump",
+     "aliases": [
+      "flying triple jump"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Falling while holding something",
+     "aliases": [
+      "hold freefall",
+      "holding freefall",
+      "falling with an object"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Hanging from a ceiling",
+     "aliases": [
+      "hanging",
+      "hang",
+      "ceiling hang",
+      "monkey bars"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Special triple jump",
+     "aliases": [
+      "yoshi triple jump",
+      "yoshis triple jump",
+      "yoshi jump"
+     ],
+     "tier": "mushroom"
+    }
+   ]
+  },
+  "exclamation-box": {
+   "question": "Something that can come out of a ! box",
+   "answers": [
+    {
+     "name": "Metal Cap",
+     "aliases": [
+      "metal"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Wing Cap",
+     "aliases": [
+      "wing"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "1-Up Mushroom",
+     "aliases": [
+      "1up",
+      "1 up",
+      "one up",
+      "extra life",
+      "mushroom"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Power Star",
+     "aliases": [
+      "star"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Vanish Cap",
+     "aliases": [
+      "vanish"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Koopa Shell",
+     "aliases": [
+      "shell"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Ten coins",
+     "aliases": [
+      "10 coins"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Three coins",
+     "aliases": [
+      "3 coins"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "A 1-Up that runs away",
+     "aliases": [
+      "running 1up",
+      "runaway 1up",
+      "running away 1up",
+      "fleeing 1up"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "One coin",
+     "aliases": [
+      "1 coin",
+      "a coin",
+      "single coin",
+      "coin"
+     ],
+     "tier": "mushroom"
+    }
+   ]
+  },
+  "one-level-enemies": {
+   "question": "An enemy found in only one level",
+   "answers": [
+    {
+     "name": "Chain Chomp",
+     "aliases": [
+      "chomp"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "King Bob-omb",
+     "aliases": [
+      "king bob omb",
+      "king bobomb"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "King Whomp",
+     "aliases": [
+      "whomp king"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Homing Amp",
+     "aliases": [
+      "chasing amp"
+     ],
+     "tier": "technically"
+    },
+    {
+     "name": "Big Boo",
+     "aliases": [],
+     "tier": "red"
+    },
+    {
+     "name": "Bullet Bill",
+     "aliases": [],
+     "tier": "red"
+    },
+    {
+     "name": "Eyerok",
+     "aliases": [
+      "hands",
+      "eye rok"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Klepto",
+     "aliases": [
+      "vulture",
+      "condor",
+      "klepto the condor"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Mad Piano",
+     "aliases": [
+      "piano"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Pokey",
+     "aliases": [],
+     "tier": "red"
+    },
+    {
+     "name": "Unagi",
+     "aliases": [
+      "eel",
+      "unagi the eel"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Wiggler",
+     "aliases": [],
+     "tier": "red"
+    },
+    {
+     "name": "Big Bully",
+     "aliases": [],
+     "tier": "blue"
+    },
+    {
+     "name": "Chill Bully",
+     "aliases": [
+      "big chill bully",
+      "ice bully"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Grindel",
+     "aliases": [],
+     "tier": "blue"
+    },
+    {
+     "name": "Moneybag",
+     "aliases": [
+      "moneybags",
+      "money bag"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Piranha Plant",
+     "aliases": [
+      "sleeping piranha plant"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Swoop",
+     "aliases": [
+      "bat"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Tox Box",
+     "aliases": [
+      "toxbox"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Tweester",
+     "aliases": [
+      "tornado"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Water Bomb",
+     "aliases": [
+      "water bombs"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Bookend",
+     "aliases": [
+      "book",
+      "books",
+      "flying book",
+      "flying books"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Bubba",
+     "aliases": [
+      "big fish"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Haunted Chair",
+     "aliases": [
+      "chair",
+      "flying chair"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Spindel",
+     "aliases": [],
+     "tier": "star"
+    },
+    {
+     "name": "Sushi",
+     "aliases": [
+      "shark"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Skeeter",
+     "aliases": [
+      "water strider"
+     ],
+     "tier": "mushroom"
+    }
+   ]
+  },
+  "numbered-stars": {
+   "question": "A star whose name has a number in it",
+   "answers": [
+    {
+     "name": "Find the 8 Red Coins",
+     "aliases": [
+      "find the eight red coins"
+     ],
+     "tier": "coin"
+    },
+    {
+     "name": "Frosty Slide for 8 Red Coins",
+     "aliases": [
+      "frosty slide"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Seek the 8 Red Coins",
+     "aliases": [
+      "seek the eight red coins"
+     ],
+     "tier": "red"
+    },
+    {
+     "name": "Elevate for 8 Red Coins",
+     "aliases": [
+      "elevate"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "Free Flying for 8 Red Coins",
+     "aliases": [
+      "free flying"
+     ],
+     "tier": "blue"
+    },
+    {
+     "name": "8-Coin Puzzle with 15 Pieces",
+     "aliases": [
+      "8 coin puzzle",
+      "coin puzzle",
+      "puzzle"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Five Itty Bitty Secrets",
+     "aliases": [
+      "5 itty bitty secrets",
+      "itty bitty secrets"
+     ],
+     "tier": "star"
+    },
+    {
+     "name": "Stand Tall on the Four Pillars",
+     "aliases": [
+      "stand tall on the 4 pillars",
+      "four pillars"
+     ],
+     "tier": "mushroom"
+    }
+   ]
+  }
+ },
+ "prose": {
+  "title": "Lonely Mushroom",
+  "tagline": "Name the answer nobody else thinks of.",
+  "ai": {
+   "badge": "Made with AI",
+   "heading": "Made with AI",
+   "body": [
+    "Claude, an AI model from Anthropic, wrote this game's code and pulled the answers out of the SM64 decompilation.",
+    "It also drafted this page's text and guessed how rare each answer is. Nobody has checked those guesses yet."
+   ],
+   "close": "Close"
+  },
+  "how": {
+   "heading": "How to play",
+   "steps": [
+    "Each dive has seven prompts, and you get {seconds} seconds for each.",
+    "Give one answer per prompt. If it isn't on the list, try another.",
+    "Rarer answers score more."
+   ],
+   "tiers_caption": "Points by rarity"
+  },
+  "tiers": {
+   "coin": "Yellow coin",
+   "technically": "Technically",
+   "red": "Red coin",
+   "blue": "Blue coin",
+   "star": "Star",
+   "mushroom": "Lonely Mushroom",
+   "none": "No answer"
+  },
+  "start": {
+   "dives_heading": "Dives",
+   "dive": "Dive {n}",
+   "best": "Best {score}",
+   "unplayed": "Not played",
+   "no_timer": "Turn off the timer"
+  },
+  "play": {
+   "progress": "{n} of {total}",
+   "seconds": "{seconds}s",
+   "no_timer": "No timer",
+   "input_label": "Your answer",
+   "submit": "Answer",
+   "give_up": "Skip",
+   "not_found": "{guess} isn't on the list.",
+   "ambiguous": "{guess} could mean more than one answer.",
+   "time_up": "Time's up.",
+   "you_said": "{answer}: {tier}, {points} points.",
+   "all_answers": "Every answer",
+   "next": "Next prompt",
+   "finish": "See results"
+  },
+  "results": {
+   "heading": "Dive {n} results",
+   "score": "{score} points",
+   "copy": "Copy results",
+   "copied": "Copied.",
+   "copy_failed": "Couldn't copy. Select the text above instead.",
+   "back": "Back to dives"
+  },
+  "share": "Lonely Mushroom, dive {n}: {score} points",
+  "footer": {
+   "source": "The answers come from the SM64 decompilation through {link}.",
+   "source_link": "sm64.sql",
+   "nintendo": "Not affiliated with Nintendo."
+  }
+ }
+}

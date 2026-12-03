@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Build .cache/sm64.db from pinned revisions of sm64.sql and the upstream
+# SM64 decompilation. Use upstream n64decomp/sm64: forks may not parse.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cache="$root/.cache"
+# shellcheck disable=SC1091
+source "$root/tools/pins.env"
+
+fetch() {
+  local url="$1" rev="$2" dir="$3"
+  if [[ ! -d "$dir/.git" ]]; then
+    git init -q "$dir"
+    git -C "$dir" remote add origin "$url"
+  fi
+  if [[ "$(git -C "$dir" rev-parse -q --verify HEAD 2>/dev/null || true)" != "$rev" ]]; then
+    git -C "$dir" fetch -q --depth 1 origin "$rev"
+    git -C "$dir" checkout -q --detach FETCH_HEAD
+  fi
+}
+
+mkdir -p "$cache"
+fetch https://github.com/matt-kempster/sm64.sql.git "$SM64_SQL_REV" "$cache/sm64.sql"
+fetch https://github.com/n64decomp/sm64.git "$DECOMP_REV" "$cache/decomp"
+
+PYTHONPATH="$cache/sm64.sql/src" python3 -m sm64_sql \
+  --repo "$cache/decomp" --db "$cache/sm64.db" --overwrite
+echo "Built $cache/sm64.db"

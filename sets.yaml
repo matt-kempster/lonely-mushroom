@@ -1,0 +1,101 @@
+# Shared answer names. A prompt that says `set: levels` gets these names and
+# aliases for the keys its SQL returns. Keys are sm64.sql identifiers.
+# Aliases are matched after lowercasing and stripping punctuation, and typos
+# within a small edit distance are forgiven, so list nicknames, not misspellings.
+
+levels:
+  bob: {name: Bob-omb Battlefield, aliases: [bob, bobomb battlefield, bob omb battlefield]}
+  wf: {name: Whomp's Fortress, aliases: [wf, whomps fortress]}
+  jrb: {name: Jolly Roger Bay, aliases: [jrb]}
+  ccm: {name: "Cool, Cool Mountain", aliases: [ccm, cool cool mountain]}
+  bbh: {name: Big Boo's Haunt, aliases: [bbh, big boos haunt]}
+  hmc: {name: Hazy Maze Cave, aliases: [hmc, hazy maze]}
+  lll: {name: Lethal Lava Land, aliases: [lll]}
+  ssl: {name: Shifting Sand Land, aliases: [ssl]}
+  ddd: {name: "Dire, Dire Docks", aliases: [ddd, dire dire docks]}
+  sl: {name: Snowman's Land, aliases: [sl, snowmans land]}
+  wdw: {name: Wet-Dry World, aliases: [wdw, wet dry world]}
+  ttm: {name: "Tall, Tall Mountain", aliases: [ttm, tall tall mountain]}
+  thi: {name: Tiny-Huge Island, aliases: [thi, tiny huge island]}
+  ttc: {name: Tick Tock Clock, aliases: [ttc]}
+  rr: {name: Rainbow Ride, aliases: [rr]}
+  bitdw: {name: Bowser in the Dark World, aliases: [bitdw, bowser 1 course, dark world]}
+  bitfs: {name: Bowser in the Fire Sea, aliases: [bitfs, bowser 2 course, fire sea]}
+  bits: {name: Bowser in the Sky, aliases: [bits, bowser 3 course]}
+  pss: {name: The Princess's Secret Slide, aliases: [pss, princess secret slide, princesss secret slide, peachs slide, secret slide]}
+  sa: {name: The Secret Aquarium, aliases: [sa, secret aquarium, aquarium]}
+  totwc: {name: Tower of the Wing Cap, aliases: [totwc, wing cap tower, wing cap stage]}
+  cotmc: {name: Cavern of the Metal Cap, aliases: [cotmc, metal cap cave, metal cap stage]}
+  vcutm: {name: Vanish Cap Under the Moat, aliases: [vcutm, vanish cap stage]}
+  wmotr: {name: Wing Mario Over the Rainbow, aliases: [wmotr, over the rainbow]}
+  castle_grounds: {name: Castle Grounds, aliases: [castle grounds, outside the castle, outside]}
+  castle_inside: {name: Inside the Castle, aliases: [castle, inside the castle, castle interior]}
+  castle_courtyard: {name: Castle Courtyard, aliases: [courtyard]}
+
+actions:
+  ACT_JUMP: {name: Jump, aliases: [single jump]}
+  ACT_DOUBLE_JUMP: {name: Double jump}
+  ACT_TRIPLE_JUMP: {name: Triple jump}
+  ACT_BACKFLIP: {name: Backflip, aliases: [back flip]}
+  ACT_SIDE_FLIP: {name: Side flip, aliases: [sideflip]}
+  ACT_WALL_KICK_AIR: {name: Wall kick, aliases: [wallkick, wall jump]}
+  ACT_FREEFALL: {name: Falling, aliases: [freefall, free fall]}
+  ACT_FLYING: {name: Flying, aliases: [wing cap flying, fly]}
+  ACT_FLYING_TRIPLE_JUMP: {name: Wing Cap triple jump, aliases: [flying triple jump]}
+  ACT_HOLD_JUMP: {name: Jumping while holding something, aliases: [hold jump, holding jump, jumping with an object]}
+  ACT_HOLD_FREEFALL: {name: Falling while holding something, aliases: [hold freefall, holding freefall, falling with an object]}
+  ACT_SPECIAL_TRIPLE_JUMP: {name: Special triple jump, aliases: [yoshi triple jump, yoshis triple jump, yoshi jump]}
+  hanging:
+    name: Hanging from a ceiling
+    keys: [ACT_HANGING, ACT_HANG_MOVING, ACT_START_HANGING]
+    aliases: [hanging, hang, ceiling hang, monkey bars]
+
+enemies:
+  chain_chomp: {name: Chain Chomp, aliases: [chomp]}
+  king_bobomb: {name: King Bob-omb, aliases: [king bob omb, king bobomb]}
+  water_bomb: {name: Water Bomb, aliases: [water bombs]}
+  king_whomp: {name: King Whomp, aliases: [whomp king]}
+  bullet_bill: {name: Bullet Bill}
+  piranha_plant: {name: Piranha Plant, aliases: [sleeping piranha plant]}
+  unagi: {name: Unagi, aliases: [eel, unagi the eel]}
+  klepto: {name: Klepto, aliases: [vulture, condor, klepto the condor]}
+  pokey: {name: Pokey}
+  eyerok: {name: Eyerok, aliases: [hands, eye rok]}
+  tox_box: {name: Tox Box, aliases: [toxbox]}
+  tweester: {name: Tweester, aliases: [tornado]}
+  grindel: {name: Grindel}
+  spindel: {name: Spindel}
+  homing_amp: {name: Homing Amp, aliases: [chasing amp]}
+  mad_piano: {name: Mad Piano, aliases: [piano]}
+  big_boo: {name: Big Boo}
+  bookend: {name: Bookend, aliases: [book, books, flying book, flying books]}
+  haunted_chair: {name: Haunted Chair, aliases: [chair, flying chair]}
+  swoop: {name: Swoop, aliases: [bat]}
+  skeeter: {name: Skeeter, aliases: [water strider]}
+  sushi: {name: Sushi, aliases: [shark]}
+  wiggler: {name: Wiggler}
+  bubba: {name: Bubba, aliases: [big fish]}
+  big_bully: {name: Big Bully}
+  big_chill_bully: {name: Chill Bully, aliases: [big chill bully, ice bully]}
+  moneybag: {name: Moneybag, aliases: [moneybags, money bag]}
+  # Placed in more than one level. Listed so the SQL can rule them out.
+  goomba: {name: Goomba}
+  bobomb: {name: Bob-omb}
+  koopa: {name: Koopa}
+  boo: {name: Boo}
+  whomp: {name: Whomp}
+  thwomp: {name: Thwomp}
+  bully: {name: Bully}
+  amp: {name: Amp}
+  mr_i: {name: Mr. I}
+  snufit: {name: Snufit}
+  scuttlebug: {name: Scuttlebug}
+  heave_ho: {name: Heave-Ho}
+  chuckya: {name: Chuckya}
+  monty_mole: {name: Monty Mole}
+  fly_guy: {name: Fly Guy}
+  lakitu: {name: Lakitu}
+  spindrift: {name: Spindrift}
+  clam: {name: Clam}
+  fire_piranha_plant: {name: Fire Piranha Plant}
+  bowser: {name: Bowser}
